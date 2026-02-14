@@ -17,6 +17,19 @@ int main() {
     std::vector<float> B(N, 2.0f);
     std::vector<float> C(N);
 
+    cl_uint numPlatforms;
+    clGetPlatformIDs(0, nullptr, &numPlatforms);
+
+    std::vector<cl_platform_id> platforms(numPlatforms);
+    clGetPlatformIDs(numPlatforms, platforms.data(), nullptr);
+
+    for (cl_uint i = 0; i < numPlatforms; i++) {
+        char buffer[1024];
+        clGetPlatformInfo(platforms[i], CL_PLATFORM_NAME,
+                      sizeof(buffer), buffer, nullptr);
+        std::cout << "Platform " << i << ": " << buffer << std::endl;
+    }
+
     cl_platform_id platform;
     cl_device_id device;
     cl_context context;
